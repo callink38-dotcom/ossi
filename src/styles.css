@@ -1,0 +1,335 @@
+:root {
+  --ink: #14241f;
+  --moss: #1f5c4a;
+  --leaf: #2f8f6f;
+  --mist: #e7f1ec;
+  --paper: #f7faf8;
+  --sand: #d7c4a3;
+  --shadow: rgba(20, 36, 31, 0.28);
+  --display: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+  --sans: "Noto Sans JP", "Hiragino Sans", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--sans);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(47, 143, 111, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(215, 196, 163, 0.35), transparent 55%),
+    linear-gradient(180deg, #f3f8f5 0%, var(--paper) 45%, #eef5f1 100%);
+  overflow-x: hidden;
+}
+
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(20, 36, 31, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 36, 31, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 70%);
+  z-index: 0;
+}
+
+.topbar,
+main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+.topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.5rem;
+  color: #f4efe4;
+  z-index: 2;
+}
+
+.topbar__mark {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+}
+
+.topbar__nav a {
+  color: #f4efe4;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.hero {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  position: relative;
+  color: #f8fbf9;
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(12, 28, 24, 0.18) 0%, rgba(12, 28, 24, 0.55) 55%, rgba(12, 28, 24, 0.78) 100%),
+    url("https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1800&q=80")
+      center / cover no-repeat;
+  animation: media-rise 1.4s ease-out both;
+}
+
+.hero__copy {
+  position: relative;
+  align-self: end;
+  padding: 2.5rem 1.5rem 3.5rem;
+  max-width: 40rem;
+  animation: copy-in 1s ease 0.25s both;
+}
+
+.brand {
+  margin: 0 0 0.85rem;
+  font-family: var(--display);
+  font-size: clamp(3.4rem, 10vw, 6.4rem);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  font-weight: 700;
+}
+
+.hero h1 {
+  margin: 0 0 0.9rem;
+  font-family: var(--display);
+  font-size: clamp(1.55rem, 4.2vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.lede {
+  margin: 0 0 1.6rem;
+  max-width: 28rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(247, 250, 248, 0.9);
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.cta__primary,
+.cta__ghost,
+.compose__meta button {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: none;
+  transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.cta__primary,
+.compose__meta button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.35rem;
+  background: #f4efe4;
+  color: var(--ink);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.cta__ghost {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.85rem 0.4rem;
+  color: #f4efe4;
+  border-bottom: 1px solid rgba(244, 239, 228, 0.55);
+  border-radius: 0;
+}
+
+.cta__primary:hover,
+.compose__meta button:hover,
+.cta__ghost:hover {
+  transform: translateY(-2px);
+}
+
+.compose,
+.today {
+  padding: 4.5rem 1.5rem 1.5rem;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.compose h2,
+.today h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+}
+
+.section-lede {
+  margin: 0.6rem 0 1.6rem;
+  color: rgba(20, 36, 31, 0.72);
+  line-height: 1.7;
+}
+
+.compose__form textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 7rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(31, 92, 74, 0.25);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.7;
+  outline: none;
+  box-shadow: 0 12px 40px -28px var(--shadow);
+}
+
+.compose__form textarea:focus {
+  border-color: var(--leaf);
+  box-shadow: 0 0 0 3px rgba(47, 143, 111, 0.18);
+}
+
+.compose__meta {
+  margin-top: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.compose__meta span {
+  color: rgba(20, 36, 31, 0.55);
+  font-size: 0.9rem;
+}
+
+.note-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.note-list li {
+  padding: 1rem 0;
+  border-top: 1px solid rgba(20, 36, 31, 0.12);
+  animation: note-in 420ms ease both;
+}
+
+.note-list time {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--moss);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.note-list p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.empty {
+  margin: 0;
+  color: rgba(20, 36, 31, 0.5);
+}
+
+.empty.is-hidden,
+.note-list:empty + .empty {
+  display: block;
+}
+
+.note-list:not(:empty) + .empty,
+.empty.is-hidden {
+  display: none;
+}
+
+.footer {
+  padding: 3rem 1.5rem 2.5rem;
+  text-align: center;
+  color: rgba(20, 36, 31, 0.45);
+  font-size: 0.9rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@keyframes media-rise {
+  from {
+    transform: scale(1.06);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes note-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 900px) {
+  .topbar {
+    padding: 1.35rem 3rem;
+  }
+
+  .hero__copy {
+    padding: 4rem 3rem 5rem;
+  }
+
+  .compose,
+  .today {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
